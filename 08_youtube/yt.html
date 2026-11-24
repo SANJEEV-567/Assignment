@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #181818;
+            color: #ffffff;
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background-color: #212121;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tsb {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 200px;
+        }
+
+        .tsb .hamburger {
+           
+            padding: 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+        }
+
+        .tsb .hamburger img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .tsb .yt-logo {
+            height: 20px;
+            cursor: pointer;
+            object-fit: contain;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            max-width: 720px;
+            margin: 0 20px;
+        }
+
+        .searchbox {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 580px;
+            height: 40px;
+            background-color: #121212;
+            border: 1px solid #303030;
+            border-radius: 2px 0 0 2px;
+        }
+
+        .searchbox input {
+            flex: 1;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0 16px;
+            font-size: 15px;
+            color: #ffffff;
+            font-family: inherit;
+        }
+
+        .searchbox input::placeholder {
+            color: #888888;
+        }
+
+        .search-btn {
+            width: 64px;
+            height: 40px;
+            background-color: #313131;
+            border: 1px solid #303030;
+            border-left: none;
+            border-radius: 0 2px 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #3f3f3f;
+        }
+
+        .search-btn img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .mic-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #181818;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .mic-btn:hover {
+            background-color: #303030;
+        }
+
+        .mic-btn img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        /* Top Right Icons */
+        .trs {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: flex-end;
+            min-width: 200px;
+        }
+
+        .trs .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .trs .icon-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .trs .icon-btn img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .trs .avatar-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        .trs .avatar-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Main Container: Sidebar + Content */
+        .main {
+            display: flex;
+            width: 100%;
+            min-height: calc(100vh - 56px);
+        }
+
+        /* Left Sidebar */
+        .left {
+            width: 240px;
+            min-width: 240px;
+            background-color: #212121;
+            height: calc(100vh - 56px);
+            position: sticky;
+            top: 56px;
+            overflow-y: auto;
+            padding: 12px 0 30px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            scrollbar-width: thin;
+            scrollbar-color: #717171 transparent;
+        }
+
+        .left::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .left::-webkit-scrollbar-thumb {
+            background-color: #717171;
+            border-radius: 3px;
+        }
+
+        .features1, .f2, .f3 {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 0 10px;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #f1f1f1;
+            cursor: pointer;
+            transition: background-color 0.15s;
+            user-select: none;
+        }
+        .box:hover {
+            background-color: #303030;
+        }
+
+        .box.active {
+            background-color: #383838;
+            font-weight: 500;
+        }
+
+        .box img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .box .label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.12);
+            margin: 10px 0;
+            border: none;
+        }
+
+        .section-header {
+            font-size: 13px;
+            font-weight: 600;
+            color: #aaaaaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 24px 6px;
+        }
+
+        .sub-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #f1f1f1;
+            cursor: pointer;
+            transition: background-color 0.15s;
+            user-select: none;
+        }
+
+        .sub-box:hover {
+            background-color: #303030;
+        }
+
+        .sub-box img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .sub-box .sub-name {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sub-box .blue-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #3ea6ff;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        
+        .right {
+            background-color: #181818;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+    
+        .suggestion {
+    
+            top: 56px;
+            z-index: 90;
+            background-color: #212121;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .all {
+            background-color: #ffffff;
+            color: #030303;
+            border: 1px solid #ffffff;
+            border-radius: 20px;
+            padding: 8px 15px;
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .all:hover {
+            background-color: #e5e5e5;
+        }
+
+        .oval {
+            background-color: #373737;
+            color: #ffffff;
+            border: 1px solid #4f4f4f;
+            border-radius: 20px;
+            padding: 8px 15px;
+            white-space: nowrap;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .next-arrow-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            margin-left: auto;
+            transition: background-color 0.2s;
+        }
+
+        .next-arrow-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .next-arrow-btn img {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px 16px;
+            padding: 24px;
+        }
+
+      
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .thumb-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #272727;
+            overflow: hidden;
+        }
+
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .video-card:hover .thumb-box img {
+            transform: scale(1.02);
+        }
+
+        .video-info {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            align-items: flex-start;
+        }
+
+        .channel-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .text-meta {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.4;
+            max-height: 2.8em;
+            overflow: hidden;
+            display: -webkit-box;
+            --webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            margin-bottom: 4px;
+        }
+
+        .channel-name {
+            font-size: 13px;
+            color: #aaaaaa;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .channel-name:hover {
+            color: #ffffff;
+        }
+
+        .verified-badge {
+            width: 13px;
+            height: 13px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .stats {
+            font-size: 13px;
+            color: #aaaaaa;
+        }
+    </style>
+</head>
+<body>
+   
+    <header class="topbar">
+        <div class="tsb">
+            <div class="hamburger">
+                <img src="hambarger.png" alt="Menu">
+            </div>
+            <img class="yt-logo" src="Youtube logo.png" alt="YouTube">
+        </div>
+
+        <div class="search-container">
+            <div class="searchbox">
+                <input type="text" placeholder="Search">
+            </div>
+            <button class="search-btn" aria-label="Search">
+                <img src="search.png" alt="Search">
+            </button>
+            <button class="mic-btn" aria-label="Search with your voice">
+                <img src="mic.png" alt="Voice search">
+            </button>
+        </div>
+
+        <div class="trs">
+            <div class="icon-btn" title="Create">
+                <img src="create.png" alt="Create">
+            </div>
+            <div class="icon-btn" title="YouTube apps">
+                <img src="more.png" alt="Apps">
+            </div>
+            <div class="icon-btn" title="Notifications">
+                <img src="bell.png" alt="Notifications">
+            </div>
+            <div class="avatar-btn" title="Profile">
+                <img src="Ellipse 4-1.png" alt="Profile avatar">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container: Sidebar + Content -->
+    <div class="main">
+        <!-- Left Sidebar -->
+        <aside class="left">
+            <div class="features1">
+                <div class="box active">
+                    <img src="home.png" alt="Home">
+                    <div class="label">Home</div>
+                </div>
+                <div class="box">
+                    <img src="explore.png" alt="Explores">
+                    <div class="label">Explores</div>
+                </div>
+                <div class="box">
+                    <img src="shorts.png" alt="Shorts">
+                    <div class="label">Shorts</div>
+                </div>
+                <div class="box">
+                    <img src="subscription.png" alt="Subscriptions">
+                    <div class="label">Subscriptions</div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="f2">
+                <div class="box">
+                    <img src="library.png" alt="Library">
+                    <div class="label">Library</div>
+                </div>
+                <div class="box">
+                    <img src="history.png" alt="History">
+                    <div class="label">History</div>
+                </div>
+                <div class="box">
+                    <img src="your_video.png" alt="Your videos">
+                    <div class="label">Your videos</div>
+                </div>
+                <div class="box">
+                    <img src="watch_later.png" alt="Watch later">
+                    <div class="label">Watch later</div>
+                </div>
+                <div class="box">
+                    <img src="liked.png" alt="Liked videos">
+                    <div class="label">Liked videos</div>
+                </div>
+                <div class="box">
+                    <img src="down_arrow.png" alt="Show more">
+                    <div class="label">Show more</div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="section-header">SUBSCRIPTIONS</div>
+            <div class="f3">
+                <div class="sub-box">
+                    <img src="Ellipse 1.png" alt="Nadir On The Go">
+                    <div class="sub-name">Nadir On The Go</div>
+                    <span class="blue-dot"></span>
+                </div>
+                <div class="sub-box">
+                    <img src="Ellipse 1 (1).png" alt="Coke Studio Bangla">
+                    <div class="sub-name">Coke Studio Bangla</div>
+                    <span class="blue-dot"></span>
+                </div>
+                <div class="sub-box">
+                    <img src="Ellipse 1 (2).png" alt="MKBHD">
+                    <div class="sub-name">MKBHD</div>
+                </div>
+                <div class="sub-box">
+                    <img src="Ellipse 1 (3).png" alt="Figma">
+                    <div class="sub-name">Figma</div>
+                    <span class="blue-dot"></span>
+                </div>
+                <div class="sub-box">
+                    <img src="Ellipse 1 (4).png" alt="ATC Android ToTo Company">
+                    <div class="sub-name">ATC Android ToTo C...</div>
+                </div>
+                <div class="sub-box">
+                    <img src="Ellipse 1 (5).png" alt="Alux.com">
+                    <div class="sub-name">Alux.com</div>
+                    <span class="blue-dot"></span>
+                </div>
+                <div class="sub-box">
+                    <img src="Ellipse 1 (6).png" alt="Passenger Paramvir">
+                    <div class="sub-name">Passenger Paramvir</div>
+                </div>
+            </div>
+        </aside>
+
+        
+        <main class="right">
+            
+            <div class="suggestion">
+                <div class="all">All</div>
+                <div class="oval">New to You</div>
+                <div class="oval">Music</div>
+                <div class="oval">Comedy Clubs</div>
+                <div class="oval">UPSC</div>
+                <div class="oval">Mixes</div>
+                <div class="oval">Travel</div>
+                <div class="oval">News</div>
+                <div class="oval">Podcast</div>
+                <div class="oval">Indian National Cricket Team</div>
+                <div class="oval">Cricket</div>
+                <div class="oval">Live</div>
+                <div class="oval">Satire</div>
+                <button class="next-arrow-btn" title="Next">
+                    <img src="leftBottom.png" alt="Next">
+                </button>
+            </div>
+
+            <!-- Video Cards Grid -->
+            <div class="video-grid">
+                <!-- Row 1: Card 1 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-8.png" alt="Bulbuli | Coke Studio Bangla">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 4 (1).png" alt="Coke Studio Bangla">
+                        <div class="text-meta">
+                            <h3 class="video-title">Bulbuli | Coke Studio Bangla | Season One | Ritu Raj X Nandita</h3>
+                            <div class="channel-name">
+                                Coke Studio Bangla
+                                <img class="verified-badge" src="verified.png" alt="Verified">
+                            </div>
+                            <div class="stats">1.5M views • 2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 2 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-9.png" alt="Infinix Note 12">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 4 (2).png" alt="ATC Andriod ToTo Company">
+                        <div class="text-meta">
+                            <h3 class="video-title">Infinix Note 12 : Helio G88 SoC! AMOLED</h3>
+                            <div class="channel-name">
+                                ATC Andriod ToTo Company
+                                <img class="verified-badge" src="verified.png" alt="Verified">
+                            </div>
+                            <div class="stats">4.2M views • 2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 3 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-10.png" alt="My first UX Design case study">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 4 (3).png" alt="Saptarshi Prakash">
+                        <div class="text-meta">
+                            <h3 class="video-title">My first UX Design case study - This got me my first job.</h3>
+                            <div class="channel-name">Saptarshi Prakash</div>
+                            <div class="stats">4.8K views • 1 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1: Card 4 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-11.png" alt="My Mix">
+                    </div>
+                    <div class="video-info">
+                        <div class="text-meta">
+                            <h3 class="video-title">My Mix</h3>
+                            <div class="channel-name">Lopamudra Mitra, Anupam Roy, and more</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 5 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-4.png" alt="UX Design - What is it?">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 4 (4).png" alt="AJ&Smart">
+                        <div class="text-meta">
+                            <h3 class="video-title">UX Design - What is it? (From AJ &Smart)</h3>
+                            <div class="channel-name">
+                                AJ&Smar
+                                <img class="verified-badge" src="verified.png" alt="Verified">
+                            </div>
+                            <div class="stats">150K views • 3 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 6 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-5.png" alt="Mix - Mombati">
+                    </div>
+                    <div class="video-info">
+                        <div class="text-meta">
+                            <h3 class="video-title">Mix - Mombati | Mohon Sharif | Dhakaiya Dose | Mahib Ahsan ft Anika</h3>
+                            <div class="channel-name">Mohon Sharif, Odd Signature, Shayan Chowdhury Arnob, and more</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 7 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-6.png" alt="| 48 VISA-FREE">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 4 (5).png" alt="Nadir On The Go">
+                        <div class="text-meta">
+                            <h3 class="video-title">| 48 VISA-FREE</h3>
+                            <div class="channel-name">Nadir On The Go</div>
+                            <div class="stats">1.7M views • 1 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Card 8 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-7.png" alt="14 Advanced Tips to Design FASTER in Figma">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 4 (6).png" alt="Mizko">
+                        <div class="text-meta">
+                            <h3 class="video-title">14 Advanced Tips to Design FASTER in Figma</h3>
+                            <div class="channel-name">
+                                Mizko
+                                <img class="verified-badge" src="verified.png" alt="Verified">
+                            </div>
+                            <div class="stats">53K views • 1 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Card 9 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail.png" alt="ভারত নাকি অন্য কিছু?">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 1.png" alt="Nadir On The Go">
+                        <div class="text-meta">
+                            <h3 class="video-title">ভারত নাকি অন্য কিছু? | Desert Safari in Jaisalmer</h3>
+                            <div class="channel-name">Nadir On The Go</div>
+                            <div class="stats">2.1M views • 1 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Card 10 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-1.png" alt="10 Tech Skills">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 1 (3).png" alt="DesignCourse">
+                        <div class="text-meta">
+                            <h3 class="video-title">10 Tech Skills You Need To Learn in 2022</h3>
+                            <div class="channel-name">
+                                DesignCourse
+                                <img class="verified-badge" src="verified.png" alt="Verified">
+                            </div>
+                            <div class="stats">420K views • 2 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Card 11 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-2.png" alt="Google Software Engineer">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 1 (5).png" alt="TechLead">
+                        <div class="text-meta">
+                            <h3 class="video-title">Day in the Life of a Google Software Engineer</h3>
+                            <div class="channel-name">
+                                TechLead
+                                <img class="verified-badge" src="verified.png" alt="Verified">
+                            </div>
+                            <div class="stats">3.4M views • 2 years ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Card 12 -->
+                <div class="video-card">
+                    <div class="thumb-box">
+                        <img src="Thumbnail-3.png" alt="Microsoft Software Engineer">
+                    </div>
+                    <div class="video-info">
+                        <img class="channel-avatar" src="Ellipse 1 (4).png" alt="Singh in USA">
+                        <div class="text-meta">
+                            <h3 class="video-title">Microsoft Software Engineer Interview Experience</h3>
+                            <div class="channel-name">Singh in USA</div>
+                            <div class="stats">680K views • 1 years ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
