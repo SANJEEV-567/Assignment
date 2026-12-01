@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Overview — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell app-shell--with-nav">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../study-groups/index.html" class="icon-btn" aria-label="Back to Study Groups">←</a>
+        <h1 class="topbar-title">Group Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="../study-planner/index.html" class="nav-pill-link">Planner</a>
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main" id="overview-main">
+      <section class="form-stack">
+        <div class="overview-title-row">
+          <div>
+            <p class="eyebrow" id="grp-subject-label">Subject</p>
+            <h2 class="page-heading" id="grp-name-label">Study Group</h2>
+          </div>
+          <span class="badge badge--neutral">Local demo</span>
+        </div>
+        <p class="small-text" id="grp-meta-label">Private • Local demo group</p>
+      </section>
+
+      <div class="demo-banner">
+        <div>
+          <strong>🔒 Privacy Default:</strong> Personal tasks and notes stay private on your device.
+          <span id="grp-privacy-status">Focus block sharing is currently OFF.</span>
+        </div>
+        <button type="button" class="btn btn--outline btn--sm" id="btn-toggle-privacy">Toggle</button>
+      </div>
+
+      <nav class="subnav-pills" aria-label="Group sections">
+        <a href="../group-overview/index.html" class="subnav-pill subnav-pill--active" aria-current="page">Overview</a>
+        <a href="../group-session/index.html" class="subnav-pill">Focus Timer</a>
+        <a href="../group-progress/index.html" class="subnav-pill">Progress</a>
+        <a href="../group-messages/index.html" class="subnav-pill">Messages</a>
+      </nav>
+
+      <section class="card form-stack" aria-labelledby="next-session-heading">
+        <div class="form-label-row">
+          <h3 id="next-session-heading" class="section-heading">Planned Group Session</h3>
+          <span class="badge badge--primary" id="session-duration-badge">50 min</span>
+        </div>
+        <div>
+          <p class="section-heading" id="next-session-title">Focus Block</p>
+          <p class="small-text" id="next-session-time">Today, 4:00 PM</p>
+        </div>
+        <button type="button" class="btn btn--primary btn--full" id="btn-start-group-session">
+          ▶ Start local focus session
+        </button>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="goals-heading">
+        <div class="form-label-row">
+          <h3 id="goals-heading" class="section-heading">Weekly shared goals</h3>
+          <span class="badge badge--primary" id="goals-pct-badge">0%</span>
+        </div>
+        <progress id="goals-progress-bar" class="progress-meter" value="0" max="8"></progress>
+        <div class="form-label-row">
+          <span class="small-text" id="goals-done-text">0 of 8 completed</span>
+          <span class="small-text" id="goals-left-text">8 remaining</span>
+        </div>
+        <div class="chip-row" id="covered-chapters-row"></div>
+        <button type="button" class="btn btn--outline btn--sm btn--full" id="btn-edit-goals">Edit group goals</button>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="members-heading">
+        <div class="form-label-row">
+          <h3 id="members-heading" class="section-heading">Members (Demo Roster)</h3>
+          <span class="badge badge--neutral">Not live-synced</span>
+        </div>
+        <div id="members-list" class="form-stack"></div>
+        <div class="invite-row">
+          <span class="small-text">Invite code: <code id="grp-invite-code">CHEM-4821</code></span>
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-copy-code">Copy code</button>
+        </div>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="activity-heading">
+        <div class="form-label-row">
+          <h3 id="activity-heading" class="section-heading">Recent group updates</h3>
+          <a href="../group-messages/index.html" class="small-text">View all →</a>
+        </div>
+        <div id="recent-activity-list" class="form-stack"></div>
+      </section>
+
+      <div class="overview-footer-actions">
+        <button type="button" class="btn btn--outline" id="btn-toggle-mute">🔔 Updates on</button>
+        <button type="button" class="btn btn--danger" id="btn-leave-group">Leave group</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Study group navigation">
+      <a href="../study-groups/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">👥</span>
+        <span class="bottom-nav__label">Groups</span>
+      </a>
+      <a href="../group-overview/index.html" class="bottom-nav__item bottom-nav__item--active" aria-current="page">
+        <span aria-hidden="true">🏠</span>
+        <span class="bottom-nav__label">Overview</span>
+      </a>
+      <a href="../group-session/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">⏱</span>
+        <span class="bottom-nav__label">Session</span>
+      </a>
+      <a href="../group-progress/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📈</span>
+        <span class="bottom-nav__label">Progress</span>
+      </a>
+      <a href="../group-messages/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">💬</span>
+        <span class="bottom-nav__label">Updates</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Edit Group Goals Modal -->
+  <div class="modal-backdrop" id="goals-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="goals-modal-title">
+      <div class="modal-header">
+        <h2 id="goals-modal-title" class="section-heading">Edit Group Goals</h2>
+        <button type="button" class="icon-btn" id="btn-close-goals" aria-label="Close group goals modal">✕</button>
+      </div>
+      <form id="goals-form" class="form-stack">
+        <div class="form-field">
+          <label class="form-label" for="goal-blocks-input">Weekly shared focus blocks</label>
+          <input class="input" type="number" id="goal-blocks-input" min="1" max="30" value="8" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="goal-hours-input">Weekly target hours</label>
+          <input class="input" type="number" id="goal-hours-input" min="1" max="60" value="12" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Save group goals</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

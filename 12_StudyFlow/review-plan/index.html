@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Your Plan — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell app-shell--with-nav">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../add-subjects/index.html" class="icon-btn" aria-label="Back to Add Subjects">←</a>
+        <h1 class="topbar-title">Review Plan</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="../study-groups/index.html" class="nav-pill-link">Groups</a>
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div>
+        <span class="badge badge--success">Suggested Schedule</span>
+        <h2 class="page-heading review-title">Review your Tasks</h2>
+      </div>
+
+      <section class="card form-stack" aria-label="Schedule summary">
+        <div class="summary-row">
+          <div class="summary-icon" aria-hidden="true">⏳</div>
+          <div>
+            <p class="eyebrow">Total Planned Time</p>
+            <p class="section-heading" id="review-total-time">0 hours planned across 0 subjects</p>
+          </div>
+        </div>
+
+        <div class="alert alert--info">
+          This is a <strong>suggested plan</strong> built locally from your exam dates, difficulty ratings, and available study hours. You can adjust your schedule at any time.
+        </div>
+
+        <div class="card card--tinted priority-box" id="priority-insight-box">
+          <div class="priority-icon" aria-hidden="true">!</div>
+          <div>
+            <p class="eyebrow">Priority Insight</p>
+            <p class="muted-text" id="priority-insight-text">Checking your highest-priority subject...</p>
+          </div>
+        </div>
+      </section>
+
+      <a href="../study-planner/index.html" class="btn btn--primary btn--full">▶ Start studying</a>
+
+      <section class="form-stack" aria-labelledby="schedule-list-heading">
+        <h3 id="schedule-list-heading" class="section-heading">Suggested Day-by-Day Schedule</h3>
+        <div id="schedule-days-container" class="form-stack"></div>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="adjustments-heading">
+        <div>
+          <h3 id="adjustments-heading" class="section-heading">Need adjustments?</h3>
+          <p class="small-text">Tune your routine before you begin so everything fits your pace.</p>
+        </div>
+        <a href="../setup-plan/index.html" class="btn btn--secondary btn--full">⏱ Change study time</a>
+        <a href="../add-subjects/index.html" class="btn btn--secondary btn--full">📘 Edit subjects</a>
+        <button type="button" class="btn btn--outline btn--full" id="btn-regenerate">↻ Regenerate schedule</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary study navigation">
+      <a href="../exam-syllabus/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📖</span>
+        <span class="bottom-nav__label">Syllabus</span>
+      </a>
+      <a href="../study-planner/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📅</span>
+        <span class="bottom-nav__label">Planner</span>
+      </a>
+      <a href="../group-session/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">⏱</span>
+        <span class="bottom-nav__label">Focus</span>
+      </a>
+      <a href="../study-consistency/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">🔥</span>
+        <span class="bottom-nav__label">Consistency</span>
+      </a>
+      <a href="../study-analytics/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📊</span>
+        <span class="bottom-nav__label">Analytics</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

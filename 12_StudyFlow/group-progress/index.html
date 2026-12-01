@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Progress — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell app-shell--with-nav">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../group-overview/index.html" class="icon-btn" aria-label="Back to Group Overview">←</a>
+        <h1 class="topbar-title">Group Progress</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="../study-planner/index.html" class="nav-pill-link">Planner</a>
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main" id="progress-main">
+      <div class="progress-header-row">
+        <div>
+          <p class="eyebrow" id="gp-group-name">Organic Chemistry Cohort</p>
+          <h2 class="page-heading">Group progress</h2>
+        </div>
+        <span class="badge badge--neutral">Local demo</span>
+      </div>
+
+      <section class="card form-stack" aria-labelledby="shared-goal-heading">
+        <div class="form-label-row">
+          <h3 id="shared-goal-heading" class="section-heading">Shared Group Goal</h3>
+          <span class="badge badge--success" id="gp-target-badge">12h Target</span>
+        </div>
+        <div class="form-label-row">
+          <strong id="gp-hours-text">0.0 of 12 focus hours</strong>
+          <span class="badge badge--primary" id="gp-pct-badge">0%</span>
+        </div>
+        <progress id="gp-progress-meter" class="progress-meter" value="0" max="12"></progress>
+        <div class="chip-row" id="gp-chapters-row"></div>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="gp-chart-heading">
+        <div class="form-label-row">
+          <div>
+            <h3 id="gp-chart-heading" class="section-heading">Weekly Rhythm</h3>
+            <p class="small-text">Combined sample group focus hours</p>
+          </div>
+          <span class="badge badge--neutral">Demo data</span>
+        </div>
+        <div id="gp-chart-wrap" class="chart-wrap"></div>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="reflections-heading">
+        <div class="form-label-row">
+          <h3 id="reflections-heading" class="section-heading">Cohort Reflections</h3>
+          <span class="badge badge--success">Local preview</span>
+        </div>
+        <div class="alert alert--info">
+          🔒 You control what you share. Personal study logs remain private unless you turn sharing on below.
+        </div>
+        <div class="privacy-toggle-row">
+          <span class="small-text" id="gp-privacy-label">Private by default (not sharing)</span>
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-gp-privacy">Turn sharing ON</button>
+        </div>
+        <div id="gp-members-list" class="form-stack"></div>
+      </section>
+
+      <div class="form-stack">
+        <a href="../study-planner/index.html" class="btn btn--primary btn--full">📅 View Today's Plan</a>
+        <a href="../group-overview/index.html" class="btn btn--outline btn--full">← Back to Group Overview</a>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Study group navigation">
+      <a href="../study-groups/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">👥</span>
+        <span class="bottom-nav__label">Groups</span>
+      </a>
+      <a href="../group-overview/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">🏠</span>
+        <span class="bottom-nav__label">Overview</span>
+      </a>
+      <a href="../group-session/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">⏱</span>
+        <span class="bottom-nav__label">Session</span>
+      </a>
+      <a href="../group-progress/index.html" class="bottom-nav__item bottom-nav__item--active" aria-current="page">
+        <span aria-hidden="true">📈</span>
+        <span class="bottom-nav__label">Progress</span>
+      </a>
+      <a href="../group-messages/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">💬</span>
+        <span class="bottom-nav__label">Updates</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

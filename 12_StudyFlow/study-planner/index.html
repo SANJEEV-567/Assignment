@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell app-shell--with-nav">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark" aria-hidden="true">📅</span>
+        <h1 class="topbar-title">Planner</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="../study-groups/index.html" class="nav-pill-link">Groups</a>
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="segmented-tabs" role="tablist" aria-label="Planner view">
+        <button type="button" role="tab" class="segmented-tab" data-view="day" aria-selected="false">Day</button>
+        <button type="button" role="tab" class="segmented-tab segmented-tab--active" data-view="week" aria-selected="true">Week</button>
+        <button type="button" role="tab" class="segmented-tab" data-view="list" aria-selected="false">List</button>
+      </div>
+
+      <div class="chip-row" id="planner-subject-filters" aria-label="Filter by subject"></div>
+
+      <section class="card card--tinted target-banner">
+        <div class="target-banner__left">
+          <span class="target-icon" aria-hidden="true">⚡</span>
+          <div>
+            <p class="eyebrow">Priority Focus</p>
+            <p class="small-text" id="target-sessions-text">Target: 2 sessions/day</p>
+          </div>
+        </div>
+        <a href="../review-plan/index.html" class="btn btn--secondary btn--sm">Adjust plan</a>
+      </section>
+
+      <section id="missed-tasks-section" class="form-stack hidden" aria-labelledby="missed-heading">
+        <div class="alert alert--info" id="missed-heading">
+          Missed a session? Rebalance it gently to Today or another day—no guilt, just steady progress.
+        </div>
+        <div id="missed-tasks-list" class="form-stack"></div>
+      </section>
+
+      <section class="form-stack" aria-live="polite">
+        <div id="planner-tasks-container" class="form-stack"></div>
+      </section>
+
+      <div class="planner-bottom-actions">
+        <a href="../review-plan/index.html" class="btn btn--outline">Adjust plan</a>
+        <button type="button" class="btn btn--primary" id="btn-open-add-task">+ Add study task</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary study navigation">
+      <a href="../exam-syllabus/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📖</span>
+        <span class="bottom-nav__label">Syllabus</span>
+      </a>
+      <a href="../study-planner/index.html" class="bottom-nav__item bottom-nav__item--active" aria-current="page">
+        <span aria-hidden="true">📅</span>
+        <span class="bottom-nav__label">Planner</span>
+      </a>
+      <a href="../group-session/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">⏱</span>
+        <span class="bottom-nav__label">Focus</span>
+      </a>
+      <a href="../study-consistency/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">🔥</span>
+        <span class="bottom-nav__label">Consistency</span>
+      </a>
+      <a href="../study-analytics/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📊</span>
+        <span class="bottom-nav__label">Analytics</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Study Task Modal -->
+  <div class="modal-backdrop" id="add-task-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="add-task-title">
+      <div class="modal-header">
+        <h2 id="add-task-title" class="section-heading">Add Study Task</h2>
+        <button type="button" class="icon-btn" id="btn-close-add-task" aria-label="Close add task modal">✕</button>
+      </div>
+      <form id="add-task-form" class="form-stack" novalidate>
+        <div id="add-task-error" class="alert alert--error hidden" role="alert"></div>
+        <div class="form-field">
+          <label class="form-label" for="new-task-subject">Subject</label>
+          <select class="select" id="new-task-subject"></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="new-task-title">Chapter or task title</label>
+          <input class="input" type="text" id="new-task-title" placeholder="e.g. Chapter 4 Practice Problems" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="new-task-date">Planned date</label>
+          <input class="input" type="date" id="new-task-date" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="new-task-duration">Duration (minutes)</label>
+          <select class="select" id="new-task-duration">
+            <option value="25">25 min (1 short block)</option>
+            <option value="50" selected>50 min (1 focus block)</option>
+            <option value="75">75 min (3 short blocks)</option>
+            <option value="100">100 min (2 focus blocks)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Save task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reschedule Task Modal -->
+  <div class="modal-backdrop" id="reschedule-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="reschedule-title">
+      <div class="modal-header">
+        <h2 id="reschedule-title" class="section-heading">Reschedule Task</h2>
+        <button type="button" class="icon-btn" id="btn-close-reschedule" aria-label="Close reschedule modal">✕</button>
+      </div>
+      <p class="muted-text" id="reschedule-task-label"></p>
+      <div class="chip-row">
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-move-today">Move to Today</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-move-tomorrow">Move to Tomorrow</button>
+      </div>
+      <form id="reschedule-form" class="form-stack">
+        <div class="form-field">
+          <label class="form-label" for="reschedule-date-input">Or pick a specific date</label>
+          <input class="input" type="date" id="reschedule-date-input" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Confirm new date</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

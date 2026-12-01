@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Your Subjects — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../setup-plan/index.html" class="icon-btn" aria-label="Back to Study Plan Setup">←</a>
+        <h1 class="topbar-title">Add Subjects</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div>
+        <span class="badge badge--primary">Step 2 of 2 • Final Setup</span>
+        <h2 class="page-heading subjects-title">Add your subjects</h2>
+        <p class="muted-text">Add your courses, exam dates, and chapters. Sample subjects are included so you can test right away.</p>
+      </div>
+
+      <section class="card form-stack" aria-labelledby="subject-form-heading">
+        <div class="form-label-row">
+          <h3 id="subject-form-heading" class="section-heading">New Subject Details</h3>
+          <span class="badge badge--success" id="form-mode-badge">New entry</span>
+        </div>
+
+        <div id="subject-form-error" class="alert alert--error hidden" role="alert"></div>
+
+        <form id="subject-form" class="form-stack" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="subj-name">Subject name</label>
+            <input class="input" type="text" id="subj-name" placeholder="e.g. Linear Algebra" required>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label class="form-label" for="subj-date">Exam date</label>
+              <span class="badge badge--success" id="subj-days-left">28 days left</span>
+            </div>
+            <input class="input" type="date" id="subj-date" required>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <span class="form-label" id="diff-label">Difficulty</span>
+              <span class="small-text" id="diff-selected-label">Level 4 selected</span>
+            </div>
+            <div class="diff-grid" role="radiogroup" aria-labelledby="diff-label">
+              <button type="button" class="diff-btn" data-diff="1" role="radio" aria-checked="false"><strong>1</strong><span>Easy</span></button>
+              <button type="button" class="diff-btn" data-diff="2" role="radio" aria-checked="false"><strong>2</strong><span>Light</span></button>
+              <button type="button" class="diff-btn" data-diff="3" role="radio" aria-checked="false"><strong>3</strong><span>Mod</span></button>
+              <button type="button" class="diff-btn" data-diff="4" role="radio" aria-checked="true"><strong>4</strong><span>Hard</span></button>
+              <button type="button" class="diff-btn" data-diff="5" role="radio" aria-checked="false"><strong>5</strong><span>Max</span></button>
+            </div>
+            <p class="alert alert--info small-text" id="diff-hint">Difficulty 4: Gets extra priority and review blocks before exam day.</p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="subj-chapters-count">Chapters to cover</label>
+            <div class="stepper">
+              <button type="button" class="icon-btn" id="btn-ch-minus" aria-label="Decrease chapter count">−</button>
+              <input class="input stepper-input" type="number" id="subj-chapters-count" min="1" max="30" value="6">
+              <button type="button" class="icon-btn" id="btn-ch-plus" aria-label="Increase chapter count">+</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label class="form-label" for="subj-chapter-names">Chapter list (optional)</label>
+              <span class="form-hint">Comma-separated</span>
+            </div>
+            <textarea class="textarea" id="subj-chapter-names" placeholder="e.g. Vectors, Matrices, Eigenvalues (leave blank to auto-number chapters)"></textarea>
+          </div>
+
+          <div class="form-actions-row">
+            <button type="submit" class="btn btn--secondary btn--full" id="btn-save-subject">+ Add subject</button>
+            <button type="button" class="btn btn--outline hidden" id="btn-cancel-edit">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="form-stack" aria-labelledby="added-list-heading">
+        <div class="form-label-row">
+          <h3 id="added-list-heading" class="section-heading">Added subjects</h3>
+          <span class="badge badge--primary" id="subjects-count-badge">0</span>
+        </div>
+        <div id="subjects-list" class="form-stack"></div>
+      </section>
+
+      <section class="card card--tinted summary-card">
+        <div class="summary-check" aria-hidden="true">✓</div>
+        <div>
+          <p class="section-heading">Total Workload Ready</p>
+          <p class="small-text" id="workload-summary-text">0 chapters across 0 subjects</p>
+        </div>
+      </section>
+
+      <div class="form-stack">
+        <button type="button" class="btn btn--primary btn--full" id="btn-build-plan">Build my plan →</button>
+        <p class="small-text center-text">You can edit subjects, chapters, or study hours at any time.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

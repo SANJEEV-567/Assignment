@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Messages &amp; Updates — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell app-shell--with-nav">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../group-overview/index.html" class="icon-btn" aria-label="Back to Group Overview">←</a>
+        <h1 class="topbar-title">Messages &amp; Updates</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="../study-planner/index.html" class="nav-pill-link">Planner</a>
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main" id="messages-main">
+      <section class="card group-space-card">
+        <div>
+          <p class="eyebrow">Active Group Space (Local Demo)</p>
+          <h2 class="section-heading" id="msg-group-name">Study Group</h2>
+          <p class="small-text" id="msg-group-members">4 sample members</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-header-mute" aria-label="Mute or unmute updates">🔔</button>
+      </section>
+
+      <div class="form-label-row">
+        <h3 class="section-heading">Timeline</h3>
+        <span class="badge badge--primary" id="updates-count-badge">0 Updates</span>
+      </div>
+
+      <section id="timeline-list" class="form-stack" aria-live="polite"></section>
+
+      <section class="card form-stack" aria-labelledby="publish-heading">
+        <div class="form-label-row">
+          <h3 id="publish-heading" class="section-heading">Publish New Announcement</h3>
+          <span class="small-text">No social metrics</span>
+        </div>
+        <div id="publish-error" class="alert alert--error hidden" role="alert"></div>
+        <form id="publish-form" class="publish-row" novalidate>
+          <label class="sr-only" for="publish-input">Post an update or study goal</label>
+          <input class="input" type="text" id="publish-input" placeholder="Post a local demo update or goal..." required>
+          <button type="submit" class="icon-btn icon-btn--primary" aria-label="Send update">➤</button>
+        </form>
+        <p class="small-text">Local demo only — updates stay in this browser and are not sent over a network.</p>
+      </section>
+
+      <section class="card form-stack" aria-label="Group preferences">
+        <button type="button" class="settings-row-btn" id="btn-mute-row">
+          <span>🔕 Mute updates</span>
+          <span class="small-text" id="mute-state-label">Updates on</span>
+        </button>
+        <button type="button" class="settings-row-btn" id="btn-report-row">
+          <span>⚑ Report a concern (Demo)</span>
+          <span class="small-text">›</span>
+        </button>
+        <button type="button" class="settings-row-btn settings-row-btn--danger" id="btn-leave-row">
+          <span>↪ Leave group</span>
+          <span class="small-text">→</span>
+        </button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Study group navigation">
+      <a href="../study-groups/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">👥</span>
+        <span class="bottom-nav__label">Groups</span>
+      </a>
+      <a href="../group-overview/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">🏠</span>
+        <span class="bottom-nav__label">Overview</span>
+      </a>
+      <a href="../group-session/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">⏱</span>
+        <span class="bottom-nav__label">Session</span>
+      </a>
+      <a href="../group-progress/index.html" class="bottom-nav__item">
+        <span aria-hidden="true">📈</span>
+        <span class="bottom-nav__label">Progress</span>
+      </a>
+      <a href="../group-messages/index.html" class="bottom-nav__item bottom-nav__item--active" aria-current="page">
+        <span aria-hidden="true">💬</span>
+        <span class="bottom-nav__label">Updates</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Sample Note Viewer Modal -->
+  <div class="modal-backdrop" id="note-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+      <div class="modal-header">
+        <h2 id="note-modal-title" class="section-heading">Sample Study Note</h2>
+        <button type="button" class="icon-btn" id="btn-close-note" aria-label="Close sample note">✕</button>
+      </div>
+      <p id="note-modal-body" class="muted-text"></p>
+    </div>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

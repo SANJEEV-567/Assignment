@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Up Your Study Plan — StudyFlow</title>
+  <link rel="stylesheet" href="../shared/global.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../welcome/index.html" class="icon-btn" aria-label="Back to Welcome">←</a>
+        <h1 class="topbar-title">Study Plan Setup</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-account-trigger aria-label="Open account and demo data settings">👤</button>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div>
+        <span class="badge badge--primary">Step 1 of 2</span>
+        <h2 class="page-heading setup-title">When and how long can you study?</h2>
+      </div>
+
+      <div id="setup-error" class="alert alert--error hidden" role="alert"></div>
+
+      <section class="card form-stack" aria-labelledby="days-heading">
+        <div class="form-label-row">
+          <h3 id="days-heading" class="section-heading">Available study days *</h3>
+          <span class="small-text" id="days-count-text">6 days selected</span>
+        </div>
+        <div class="days-grid" id="days-grid">
+          <button type="button" class="day-pill" data-day="Mon" aria-pressed="true"><span class="day-letter">M</span><span>Mon</span></button>
+          <button type="button" class="day-pill" data-day="Tue" aria-pressed="true"><span class="day-letter">T</span><span>Tue</span></button>
+          <button type="button" class="day-pill" data-day="Wed" aria-pressed="true"><span class="day-letter">W</span><span>Wed</span></button>
+          <button type="button" class="day-pill" data-day="Thu" aria-pressed="true"><span class="day-letter">T</span><span>Thu</span></button>
+          <button type="button" class="day-pill" data-day="Fri" aria-pressed="true"><span class="day-letter">F</span><span>Fri</span></button>
+          <button type="button" class="day-pill" data-day="Sat" aria-pressed="true"><span class="day-letter">S</span><span>Sat</span></button>
+          <button type="button" class="day-pill" data-day="Sun" aria-pressed="false"><span class="day-letter">S</span><span>Rest</span></button>
+        </div>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="hours-heading">
+        <h3 id="hours-heading" class="section-heading">Study time per day *</h3>
+        <div class="hours-grid" role="radiogroup" aria-labelledby="hours-heading">
+          <button type="button" class="choice-card" data-hours="1.5" role="radio" aria-checked="false">
+            <span>1.5 hours</span>
+            <span class="choice-indicator" aria-hidden="true">○</span>
+          </button>
+          <button type="button" class="choice-card" data-hours="2" role="radio" aria-checked="true">
+            <span>2.0 hours</span>
+            <span class="choice-indicator" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="choice-card" data-hours="3" role="radio" aria-checked="false">
+            <span>3.0 hours</span>
+            <span class="choice-indicator" aria-hidden="true">○</span>
+          </button>
+          <button type="button" class="choice-card" data-hours="4" role="radio" aria-checked="false">
+            <span>4.0 hours</span>
+            <span class="choice-indicator" aria-hidden="true">○</span>
+          </button>
+        </div>
+        <div class="alert alert--info" id="hours-helper">
+          2.0 hours allows four 25-minute focus sessions with short breaks.
+        </div>
+      </section>
+
+      <section class="card form-stack" aria-labelledby="cycle-heading">
+        <h3 id="cycle-heading" class="section-heading">Work Cycle *</h3>
+        <div class="cycle-list" role="radiogroup" aria-labelledby="cycle-heading">
+          <button type="button" class="cycle-card" data-focus="25" data-break="5" role="radio" aria-checked="true">
+            <div class="cycle-icon" aria-hidden="true">⏱</div>
+            <div class="cycle-body">
+              <div class="cycle-title-row">
+                <strong>25 min focus / 5 min break</strong>
+                <span class="badge badge--success">Recommended</span>
+              </div>
+              <p class="small-text">Steady pace with frequent short breaks to reduce fatigue.</p>
+            </div>
+            <span class="choice-indicator" aria-hidden="true">✓</span>
+          </button>
+
+          <button type="button" class="cycle-card" data-focus="50" data-break="10" role="radio" aria-checked="false">
+            <div class="cycle-icon" aria-hidden="true">⏳</div>
+            <div class="cycle-body">
+              <div class="cycle-title-row">
+                <strong>50 min focus / 10 min break</strong>
+              </div>
+              <p class="small-text">Longer uninterrupted blocks for problem sets or essays.</p>
+            </div>
+            <span class="choice-indicator" aria-hidden="true">○</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="form-stack">
+        <button type="button" class="btn btn--primary btn--full" id="btn-next-subjects">
+          Add subjects →
+        </button>
+        <a href="../welcome/index.html" class="btn btn--ghost btn--full">← Back to welcome</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/store.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
