@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in (Local Demo) — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="login">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="flow-shell">
+    <header class="flow-topbar">
+      <div class="flow-topbar__inner">
+        <a href="welcome.html" class="btn btn--ghost btn--sm">&larr; Back to Welcome</a>
+        <a href="welcome.html" class="brand">
+          <img src="../assets/icons/logo.svg" alt="" class="brand__logo" style="width:28px;height:28px;">
+          <span class="text-sm">StudyFlow</span>
+        </a>
+        <a href="signup.html" class="btn btn--soft btn--sm">Sign up</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="flow-main flow-main--narrow">
+      <div style="text-align:center; margin-bottom:1.25rem;">
+        <span class="pill pill--purple mb-1">STUDYFLOW DEMO ACCESS</span>
+        <h1 class="mb-0">Welcome back</h1>
+        <p class="text-sm text-secondary mb-0">Front-end demo sign-in only. No credentials are stored or transmitted.</p>
+      </div>
+
+      <section class="card">
+        <form id="login-form" novalidate>
+          <div class="field">
+            <div class="field__label-row">
+              <label for="login-email" class="field__label">Student email or username</label>
+              <span class="text-xs fw-600 text-teal">Local demo</span>
+            </div>
+            <input id="login-email" type="text" class="input" placeholder="you@university.edu" value="alex@university.edu" required>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label for="login-password" class="field__label">Demo passcode</label>
+              <button type="button" id="login-forgot-btn" class="btn btn--ghost btn--sm" style="min-height:auto; padding:0.15rem 0.4rem;">Forgot password?</button>
+            </div>
+            <div class="input-wrap">
+              <input id="login-password" type="password" class="input input--with-action" placeholder="Enter any 4+ characters for demo" required>
+              <button type="button" id="login-pass-toggle" class="input-action" aria-label="Show password">Show</button>
+            </div>
+            <div id="login-forgot-note" class="banner banner--info mt-1 mb-0 hidden">
+              <span>This website runs locally in your browser without real accounts or servers. Enter any 4+ characters or click <strong>Continue as Demo Student</strong> below.</span>
+            </div>
+          </div>
+
+          <label class="checkbox-row mb-2">
+            <input type="checkbox" checked>
+            <span class="text-sm text-secondary">Keep my local study plan saved in this browser</span>
+          </label>
+
+          <p id="login-error" class="field__error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn--primary btn--block">Log in to StudyFlow &rarr;</button>
+        </form>
+
+        <div class="divider-label">or continue with demo flow</div>
+
+        <button type="button" id="login-demo-btn" class="btn btn--soft btn--block">
+          Continue as Demo Student (Sample Plan)
+        </button>
+
+        <p class="text-sm text-secondary mt-2 mb-0" style="text-align:center;">
+          Don&rsquo;t have a demo profile? <a href="signup.html" class="fw-600">Sign up</a>
+        </p>
+      </section>
+
+      <div class="banner banner--teal mt-2 mb-0">
+        <span>Your subjects, chapters, and study progress stay private in your browser&rsquo;s <code>localStorage</code>.</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

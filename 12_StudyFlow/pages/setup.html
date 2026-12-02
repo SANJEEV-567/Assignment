@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set up your study plan — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="setup">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="flow-shell">
+    <header class="flow-topbar">
+      <div class="flow-topbar__inner">
+        <a href="welcome.html" class="btn btn--ghost btn--sm">&larr; Back to Welcome</a>
+        <a href="welcome.html" class="brand">
+          <img src="../assets/icons/logo.svg" alt="" class="brand__logo" style="width:28px;height:28px;">
+          <span class="text-sm">Study Plan Setup</span>
+        </a>
+        <a href="planner.html" class="btn btn--soft btn--sm">Planner</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="flow-main">
+      <div class="page-hero">
+        <div>
+          <span class="pill pill--purple mb-1">&bull; Step 1 of 2</span>
+          <h1>When and how long can you study?</h1>
+          <p class="text-secondary mb-0">Choose your available days, daily hours, and Pomodoro work cycle.</p>
+        </div>
+      </div>
+
+      <form id="setup-form" novalidate>
+        <div class="grid-split">
+          <div class="stack">
+            <section class="card">
+              <h2 class="mb-1">Available study days <span class="text-danger">*</span></h2>
+              <p class="text-sm text-secondary mb-2">Tap days you want to include in your schedule. Unselected days stay as rest days.</p>
+              <div class="day-picker" role="group" aria-label="Available study days">
+                <button type="button" class="day-chip" data-day="Mon" aria-pressed="true"><span class="day-chip__short">M</span><span class="day-chip__full">Mon</span></button>
+                <button type="button" class="day-chip" data-day="Tue" aria-pressed="true"><span class="day-chip__short">T</span><span class="day-chip__full">Tue</span></button>
+                <button type="button" class="day-chip" data-day="Wed" aria-pressed="true"><span class="day-chip__short">W</span><span class="day-chip__full">Wed</span></button>
+                <button type="button" class="day-chip" data-day="Thu" aria-pressed="true"><span class="day-chip__short">T</span><span class="day-chip__full">Thu</span></button>
+                <button type="button" class="day-chip" data-day="Fri" aria-pressed="true"><span class="day-chip__short">F</span><span class="day-chip__full">Fri</span></button>
+                <button type="button" class="day-chip" data-day="Sat" aria-pressed="true"><span class="day-chip__short">S</span><span class="day-chip__full">Sat</span></button>
+                <button type="button" class="day-chip" data-day="Sun" aria-pressed="false"><span class="day-chip__short">S</span><span class="day-chip__full">Sun</span></button>
+              </div>
+            </section>
+
+            <section class="card">
+              <h2 class="mb-1">Study time per day <span class="text-danger">*</span></h2>
+              <p class="text-sm text-secondary mb-2">Pick a realistic daily limit so your plan stays sustainable.</p>
+              <div class="choice-grid" role="group" aria-label="Study time per day">
+                <button type="button" class="choice-tile" data-hours="1.5" aria-pressed="false"><span>1.5 hours</span><span>&#9201;</span></button>
+                <button type="button" class="choice-tile" data-hours="2" aria-pressed="true"><span>2.0 hours</span><span>&#10003;</span></button>
+                <button type="button" class="choice-tile" data-hours="3" aria-pressed="false"><span>3.0 hours</span><span>&#9201;</span></button>
+                <button type="button" class="choice-tile" data-hours="4" aria-pressed="false"><span>4.0 hours</span><span>&#9201;</span></button>
+              </div>
+              <div class="banner banner--info mt-2 mb-0">
+                <span id="setup-hours-hint">E.g., 2.0 hours allows four 25-minute focus sessions with breaks.</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section class="card">
+              <h2 class="mb-1">Work Cycle</h2>
+              <p class="text-sm text-secondary mb-2">Choose your default focus and break interval for the Pomodoro timer.</p>
+              <div class="stack" role="radiogroup" aria-label="Work cycle duration">
+                <button type="button" class="cycle-card" data-cycle="25-5" data-focus="25" data-break="5" role="radio" aria-checked="true">
+                  <div class="row-wrap" style="align-items:flex-start;">
+                    <span class="cycle-card__icon" aria-hidden="true">&#9201;</span>
+                    <div>
+                      <div class="row-wrap mb-1">
+                        <strong>25 min focus / 5 min break</strong>
+                        <span class="pill pill--teal">Recommended</span>
+                      </div>
+                      <p class="text-sm text-secondary mb-0">Ideal for steady retention, quick starts, and lighter fatigue.</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button" class="cycle-card" data-cycle="50-10" data-focus="50" data-break="10" role="radio" aria-checked="false">
+                  <div class="row-wrap" style="align-items:flex-start;">
+                    <span class="cycle-card__icon" aria-hidden="true">&#8987;</span>
+                    <div>
+                      <div class="mb-1"><strong>50 min focus / 10 min break</strong></div>
+                      <p class="text-sm text-secondary mb-0">Helpful for longer problem sets, lab prep, or deep reading.</p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </section>
+
+            <p id="setup-error" class="field__error" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn--primary btn--block">Add subjects &rarr;</button>
+            <a href="welcome.html" class="btn btn--ghost btn--block">&larr; Back to welcome</a>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

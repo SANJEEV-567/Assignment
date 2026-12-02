@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="720" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3EC"/>
+      <stop offset="100%" stop-color="#E7E1D3"/>
+    </linearGradient>
+    <linearGradient id="deskGrad" x1="0" y1="150" x2="720" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5CFAF"/>
+      <stop offset="100%" stop-color="#D4B890"/>
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="120" y1="0" x2="460" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="380" rx="28" fill="url(#bgGrad)"/>
+  <path d="M0 175 L720 140 L720 380 L0 380 Z" fill="url(#deskGrad)"/>
+  <polygon points="80,0 380,0 560,380 200,380" fill="url(#sunGrad)"/>
+  <!-- Potted plant left -->
+  <ellipse cx="148" cy="158" rx="46" ry="12" fill="#C4A67C" opacity="0.45"/>
+  <path d="M116 105 C116 95 178 95 178 105 L170 154 C170 162 124 162 124 154 Z" fill="#EFECE6" stroke="#D5CFC4" stroke-width="2"/>
+  <path d="M147 104 C147 72 132 54 118 46" stroke="#4D8A68" stroke-width="4" stroke-linecap="round"/>
+  <path d="M147 104 C150 66 168 48 184 42" stroke="#3F7A59" stroke-width="4" stroke-linecap="round"/>
+  <path d="M147 104 C146 68 148 44 148 26" stroke="#5B9E77" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="114" cy="46" rx="22" ry="16" transform="rotate(-18 114 46)" fill="#5CA37A"/>
+  <ellipse cx="186" cy="44" rx="20" ry="15" transform="rotate(20 186 44)" fill="#4D8F69"/>
+  <ellipse cx="148" cy="24" rx="18" ry="14" fill="#6BB389"/>
+  <ellipse cx="166" cy="70" rx="17" ry="13" transform="rotate(14 166 70)" fill="#569B74"/>
+  <!-- Open study notebook -->
+  <g transform="translate(215, 118) rotate(-5)">
+    <rect x="6" y="10" width="276" height="202" rx="12" fill="#B89B74" opacity="0.35"/>
+    <rect x="0" y="0" width="274" height="200" rx="12" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="2"/>
+    <line x1="137" y1="6" x2="137" y2="194" stroke="#E2DDD4" stroke-width="3"/>
+    <!-- Left page checklist lines -->
+    <rect x="24" y="26" width="84" height="8" rx="4" fill="#3724D3" opacity="0.8"/>
+    <circle cx="28" cy="54" r="5" fill="#18B287"/>
+    <rect x="42" y="50" width="68" height="6" rx="3" fill="#CBD5E1"/>
+    <circle cx="28" cy="76" r="5" fill="#18B287"/>
+    <rect x="42" y="72" width="58" height="6" rx="3" fill="#CBD5E1"/>
+    <circle cx="28" cy="98" r="5" fill="#3724D3" opacity="0.35"/>
+    <rect x="42" y="94" width="72" height="6" rx="3" fill="#CBD5E1"/>
+    <circle cx="28" cy="120" r="5" fill="#E2E8F0"/>
+    <rect x="42" y="116" width="62" height="6" rx="3" fill="#E2E8F0"/>
+    <!-- Right page study notes -->
+    <rect x="158" y="26" width="88" height="8" rx="4" fill="#18B287" opacity="0.7"/>
+    <rect x="158" y="48" width="90" height="5" rx="2.5" fill="#E2E8F0"/>
+    <rect x="158" y="64" width="82" height="5" rx="2.5" fill="#E2E8F0"/>
+    <rect x="158" y="80" width="86" height="5" rx="2.5" fill="#E2E8F0"/>
+    <rect x="158" y="106" width="92" height="44" rx="8" fill="#F1F0FF" stroke="#D8D4FF" stroke-width="1.5"/>
+    <circle cx="178" cy="128" r="10" fill="#3724D3" opacity="0.2"/>
+    <rect x="196" y="122" width="42" height="6" rx="3" fill="#3724D3" opacity="0.6"/>
+    <rect x="196" y="133" width="32" height="5" rx="2.5" fill="#94A3B8"/>
+  </g>
+  <!-- Gold pen -->
+  <g transform="translate(508, 224) rotate(52)">
+    <rect x="0" y="0" width="110" height="9" rx="4.5" fill="#D4AF37"/>
+    <polygon points="110,1 122,4.5 110,8" fill="#52525B"/>
+  </g>
+  <!-- Warm ceramic mug -->
+  <ellipse cx="606" cy="212" rx="48" ry="14" fill="#C2A378" opacity="0.4"/>
+  <path d="M558 142 C558 134 646 134 646 142 L640 202 C640 214 564 214 564 202 Z" fill="#9A8FB8"/>
+  <ellipse cx="602" cy="142" rx="44" ry="13" fill="#E9E4EE"/>
+  <ellipse cx="602" cy="144" rx="36" ry="9" fill="#8B6242"/>
+  <path d="M644 156 C666 156 666 190 642 192" stroke="#9A8FB8" stroke-width="8" stroke-linecap="round"/>
+</svg>

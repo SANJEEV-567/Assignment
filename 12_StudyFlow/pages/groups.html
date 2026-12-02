@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study groups (Local Demo) — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="groups" data-shell="app" data-title="Study Groups" data-back="planner.html">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Main navigation"></aside>
+
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+      <header id="mobile-header" class="mobile-header"></header>
+      <nav id="tablet-nav" class="tablet-nav" aria-label="Tablet navigation"></nav>
+
+      <main id="main-content" class="app-main">
+        <div id="sample-banner-slot"></div>
+
+        <div class="banner banner--amber">
+          <span><strong>Simulated Demo Groups:</strong> Study groups run locally in this browser for demonstration. Your personal study plan stays private by default, and group sessions do not sync across other people or devices.</span>
+        </div>
+
+        <div class="page-hero">
+          <div>
+            <h1 class="mb-0">Study groups</h1>
+            <p class="text-secondary mb-0">Coordinate shared focus goals with a calm, distraction-free cohort.</p>
+          </div>
+          <div class="page-hero__actions">
+            <button type="button" class="btn btn--primary" data-open-create-group>+ Create group</button>
+            <a href="#join-code-input" class="btn btn--soft">Join with code</a>
+          </div>
+        </div>
+
+        <div class="grid-split">
+          <section class="stack">
+            <div class="row-between">
+              <h2 class="mb-0">Your active groups <span id="groups-count-badge" class="pill pill--purple">0</span></h2>
+            </div>
+            <div id="groups-active-list" class="stack"></div>
+          </section>
+
+          <aside class="stack">
+            <section class="card">
+              <div class="row-between mb-2">
+                <h2 class="mb-0">How groups work</h2>
+                <span class="pill pill--teal">Private &amp; Calm</span>
+              </div>
+              <div class="stack">
+                <div class="card card--subtle" style="padding:0.75rem 0.9rem;"><strong>1. Private by default</strong><div class="text-xs text-muted">Personal schedules and grades stay hidden unless you share block counts.</div></div>
+                <div class="card card--subtle" style="padding:0.75rem 0.9rem;"><strong>2. Local focus blocks</strong><div class="text-xs text-muted">Run Pomodoro focus sessions tied to shared group topics.</div></div>
+                <div class="card card--subtle" style="padding:0.75rem 0.9rem;"><strong>3. Shared milestones</strong><div class="text-xs text-muted">Track weekly group targets in this local browser demo.</div></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="row-between mb-1">
+                <h2 class="mb-0">Have a demo room code?</h2>
+                <span class="text-xs text-teal fw-600">Try 554210</span>
+              </div>
+              <p class="text-xs text-muted mb-2">Join the Cell Biology Study Circle demo using code <code>554210</code>.</p>
+              <form id="join-code-form" novalidate>
+                <div class="row-wrap">
+                  <label for="join-code-input" class="sr-only">6-digit room code</label>
+                  <input id="join-code-input" type="text" inputmode="numeric" maxlength="6" class="input" placeholder="Enter 6-digit code" style="flex:1;">
+                  <button type="submit" class="btn btn--teal">Join &rarr;</button>
+                </div>
+                <p id="join-code-error" class="field__error mb-0 mt-1" role="alert" aria-live="polite"></p>
+              </form>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile bottom navigation"></nav>
+  </div>
+
+  <!-- Create Demo Group Modal -->
+  <div id="create-group-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="create-group-title">
+    <div class="modal">
+      <div class="row-between mb-2">
+        <h2 id="create-group-title" class="mb-0">Create local demo group</h2>
+        <button type="button" id="create-group-close" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="create-group-form" novalidate>
+        <div class="field">
+          <label for="grp-name-input" class="field__label">Group name <span class="text-danger">*</span></label>
+          <input id="grp-name-input" type="text" class="input" placeholder="e.g., Physics Midterm Group" required>
+        </div>
+        <div class="field">
+          <label for="grp-subject-input" class="field__label">Subject tag</label>
+          <input id="grp-subject-input" type="text" class="input" placeholder="e.g., Physics">
+        </div>
+        <div class="field">
+          <label for="grp-goal-input" class="field__label">Weekly shared hours target</label>
+          <input id="grp-goal-input" type="number" min="1" max="40" class="input" value="8">
+        </div>
+        <p id="grp-create-error" class="field__error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn--primary btn--block">Create demo group</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

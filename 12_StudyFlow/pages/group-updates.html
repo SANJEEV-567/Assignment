@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group messages &amp; updates (Local Demo) — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="group-updates" data-shell="app" data-title="Group Updates" data-back="group-overview.html">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Main navigation"></aside>
+
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+      <header id="mobile-header" class="mobile-header"></header>
+      <nav id="tablet-nav" class="tablet-nav" aria-label="Tablet navigation"></nav>
+
+      <main id="main-content" class="app-main">
+        <div id="sample-banner-slot"></div>
+        <div id="group-switcher-slot"></div>
+
+        <div class="banner banner--info">
+          <span><strong>Local Demo Board:</strong> Updates you post are saved only in your browser&rsquo;s <code>localStorage</code> and are not sent to any server or other users.</span>
+        </div>
+
+        <div id="updates-group-header" class="mb-2"></div>
+
+        <div class="grid-split">
+          <section class="stack">
+            <h2 class="mb-0">Timeline</h2>
+            <div id="updates-timeline" class="stack"></div>
+          </section>
+
+          <aside class="stack">
+            <section class="card">
+              <div class="row-between mb-1">
+                <h2 class="mb-0">Post an update</h2>
+                <span class="text-xs text-muted">Local demo</span>
+              </div>
+              <form id="update-post-form" novalidate>
+                <div class="field">
+                  <label for="update-post-input" class="sr-only">Write a group update</label>
+                  <textarea id="update-post-input" rows="3" class="textarea" placeholder="Share a session reminder or study note..."></textarea>
+                  <p id="update-post-error" class="field__error mb-0" role="alert" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Post update</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 class="mb-1">Group preferences</h2>
+              <label class="checkbox-row">
+                <input type="checkbox" id="updates-mute-toggle">
+                <span class="text-sm">Mute group notifications in this browser</span>
+              </label>
+              <button type="button" id="updates-leave-btn" class="btn btn--danger-outline btn--sm mt-1">Leave group</button>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile bottom navigation"></nav>
+  </div>
+
+  <!-- Local Attachment Preview Modal -->
+  <div id="note-preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-preview-title">
+    <div class="modal">
+      <div class="row-between mb-2">
+        <h2 id="note-preview-title" class="mb-0">Study notes</h2>
+        <button type="button" id="note-preview-close" class="icon-btn" aria-label="Close note preview">&times;</button>
+      </div>
+      <pre id="note-preview-body" style="white-space:pre-wrap; font-family:var(--font-sans); background:var(--sf-surface-subtle); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--sf-border); margin:0;"></pre>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

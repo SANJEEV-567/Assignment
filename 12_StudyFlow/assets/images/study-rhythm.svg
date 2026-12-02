@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="720" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDF2F1"/>
+      <stop offset="100%" stop-color="#DDE7E5"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="150" x2="720" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE5D8"/>
+      <stop offset="100%" stop-color="#DFCBB3"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="260" rx="24" fill="url(#wall)"/>
+  <path d="M0 165 L720 148 L720 260 L0 260 Z" fill="url(#table)"/>
+  <!-- Books stack right -->
+  <rect x="495" y="48" width="96" height="106" rx="6" fill="#64748B" opacity="0.25"/>
+  <rect x="502" y="38" width="24" height="114" rx="4" fill="#3724D3" opacity="0.75"/>
+  <rect x="528" y="46" width="22" height="106" rx="4" fill="#18B287" opacity="0.8"/>
+  <rect x="552" y="54" width="26" height="98" rx="4" fill="#94A3B8"/>
+  <!-- Laptop center -->
+  <g transform="translate(275, 52)">
+    <rect x="14" y="0" width="154" height="100" rx="10" fill="#334155"/>
+    <rect x="22" y="8" width="138" height="84" rx="5" fill="#FFFFFF"/>
+    <rect x="32" y="18" width="54" height="7" rx="3.5" fill="#3724D3" opacity="0.8"/>
+    <rect x="32" y="34" width="116" height="6" rx="3" fill="#E2E8F0"/>
+    <rect x="32" y="46" width="92" height="6" rx="3" fill="#E2E8F0"/>
+    <rect x="32" y="64" width="52" height="18" rx="6" fill="#EDEAFF"/>
+    <rect x="92" y="64" width="56" height="18" rx="6" fill="#E6FAF3"/>
+    <path d="M0 102 L182 102 L202 124 L-18 124 Z" fill="#CBD5E1"/>
+    <rect x="64" y="114" width="54" height="6" rx="3" fill="#94A3B8"/>
+  </g>
+  <!-- Plant left -->
+  <path d="M126 116 L176 116 L170 176 C170 182 132 182 132 176 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M151 116 C144 84 128 66 112 58" stroke="#3F7A59" stroke-width="4" stroke-linecap="round"/>
+  <path d="M151 116 C158 84 176 68 192 60" stroke="#4D8A68" stroke-width="4" stroke-linecap="round"/>
+  <path d="M151 116 L151 44" stroke="#5B9E77" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="108" cy="56" rx="22" ry="16" transform="rotate(-15 108 56)" fill="#5CA37A"/>
+  <ellipse cx="194" cy="58" rx="20" ry="15" transform="rotate(18 194 58)" fill="#4D8F69"/>
+  <ellipse cx="151" cy="40" rx="20" ry="15" fill="#6BB389"/>
+  <!-- Notebook & cup -->
+  <rect x="278" y="186" width="134" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="292" y="200" width="76" height="5" rx="2.5" fill="#CBD5E1"/>
+  <rect x="292" y="212" width="54" height="5" rx="2.5" fill="#E2E8F0"/>
+  <ellipse cx="222" cy="198" rx="26" ry="8" fill="#E2E8F0"/>
+  <path d="M202 162 L242 162 L238 196 C238 202 206 202 206 196 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+</svg>

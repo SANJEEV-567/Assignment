@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study planner — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="planner" data-shell="app" data-title="Study Planner">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Main navigation"></aside>
+
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+      <header id="mobile-header" class="mobile-header"></header>
+      <nav id="tablet-nav" class="tablet-nav" aria-label="Tablet navigation"></nav>
+
+      <main id="main-content" class="app-main">
+        <div id="sample-banner-slot"></div>
+
+        <div class="page-hero">
+          <div>
+            <h1 class="mb-0">Study Planner</h1>
+            <p class="text-secondary mb-0">Focus on one scheduled block at a time, or adjust missed sessions without stress.</p>
+          </div>
+          <div class="page-hero__actions">
+            <button type="button" class="btn btn--outline" data-open-adjust>Adjust plan</button>
+            <button type="button" class="btn btn--primary" data-open-add-task>+ Add study task</button>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-2" style="align-items:center;">
+          <div class="segmented" role="group" aria-label="Planner view mode">
+            <button type="button" class="segmented__btn" data-planner-view="day" aria-pressed="false">Day</button>
+            <button type="button" class="segmented__btn is-active" data-planner-view="week" aria-pressed="true">Week</button>
+            <button type="button" class="segmented__btn" data-planner-view="list" aria-pressed="false">List</button>
+          </div>
+
+          <div class="card card--highlight" style="padding:0.75rem 1rem;">
+            <div class="row-between">
+              <div>
+                <div class="text-xs fw-700 text-primary">DAILY PACE</div>
+                <div id="planner-daily-target" class="text-sm fw-600">Target: 2 sessions/day</div>
+              </div>
+              <button type="button" class="btn btn--soft btn--sm" data-open-adjust>Preview reschedule</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="planner-subject-filters" class="chip-scroll mb-2" role="group" aria-label="Filter by subject"></div>
+
+        <div id="planner-tasks-container" class="stack"></div>
+
+        <div class="banner banner--info mt-3 mb-0">
+          <span><strong>Missed a session?</strong> Click <strong>Adjust plan</strong> to preview moving overdue tasks into upcoming available days before applying changes.</span>
+          <button type="button" class="btn btn--soft btn--sm" data-open-adjust>Adjust plan</button>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile bottom navigation"></nav>
+  </div>
+
+  <!-- Add / Edit Study Task Modal -->
+  <div id="task-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal">
+      <div class="row-between mb-2">
+        <h2 id="task-modal-title" class="mb-0">Add study task</h2>
+        <button type="button" id="task-modal-close" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id-input">
+        <div class="field">
+          <label for="task-subject-select" class="field__label">Subject</label>
+          <select id="task-subject-select" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="task-title-input" class="field__label">Chapter or task <span class="text-danger">*</span></label>
+          <input id="task-title-input" type="text" class="input" placeholder="e.g., Chapter 4: Stereochemistry" required>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="task-date-input" class="field__label">Date <span class="text-danger">*</span></label>
+            <input id="task-date-input" type="date" class="input" required>
+          </div>
+          <div class="field">
+            <label for="task-time-input" class="field__label">Planned time</label>
+            <input id="task-time-input" type="text" class="input" placeholder="04:00 PM">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="task-duration-input" class="field__label">Estimated duration (min)</label>
+            <input id="task-duration-input" type="number" min="10" max="180" class="input" value="50">
+          </div>
+          <div class="field">
+            <label for="task-status-select" class="field__label">Status</label>
+            <select id="task-status-select" class="select">
+              <option value="scheduled">Scheduled</option>
+              <option value="in_progress">In progress</option>
+              <option value="missed">Missed</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <p id="task-form-error" class="field__error" role="alert" aria-live="polite"></p>
+        <div class="row-wrap">
+          <button type="submit" class="btn btn--primary" style="flex:1;">Save task</button>
+          <button type="button" id="task-delete-btn" class="btn btn--danger-outline hidden">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reschedule Preview Modal -->
+  <div id="reschedule-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reschedule-modal-title">
+    <div class="modal">
+      <div class="row-between mb-2">
+        <h2 id="reschedule-modal-title" class="mb-0">Preview schedule changes</h2>
+        <button type="button" id="reschedule-modal-close" class="icon-btn" aria-label="Close preview">&times;</button>
+      </div>
+      <p class="text-sm text-secondary mb-2">
+        Missed or overdue tasks are matched to your next available study days without overloading your daily hours. Nothing changes until you click <strong>Apply changes</strong>.
+      </p>
+      <div id="reschedule-preview-list" class="stack mb-3"></div>
+      <div class="row-wrap" style="justify-content:flex-end;">
+        <button type="button" id="reschedule-cancel-btn" class="btn btn--outline">Keep current schedule</button>
+        <button type="button" id="reschedule-apply-btn" class="btn btn--primary">Apply changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

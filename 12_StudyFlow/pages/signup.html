@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up (Local Demo) — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="signup">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="flow-shell">
+    <header class="flow-topbar">
+      <div class="flow-topbar__inner">
+        <a href="welcome.html" class="btn btn--ghost btn--sm">&larr; Back to Welcome</a>
+        <a href="welcome.html" class="brand">
+          <img src="../assets/icons/logo.svg" alt="" class="brand__logo" style="width:28px;height:28px;">
+          <span class="text-sm">StudyFlow</span>
+        </a>
+        <a href="login.html" class="btn btn--soft btn--sm">Log in</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="flow-main flow-main--narrow">
+      <div class="stack" style="text-align:center; margin-bottom:1.25rem;">
+        <h1 class="mb-0">Create your demo profile</h1>
+        <div>
+          <span class="pill pill--teal">Local browser demo &bull; No passwords saved or sent</span>
+        </div>
+      </div>
+
+      <section class="card">
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <div class="field__label-row">
+              <label for="signup-name" class="field__label">Full name</label>
+              <span class="text-xs text-muted">Required</span>
+            </div>
+            <input id="signup-name" type="text" class="input" placeholder="e.g., Alex Morgan" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label for="signup-email" class="field__label">School or University email</label>
+              <span class="text-xs text-muted">Demo label only</span>
+            </div>
+            <input id="signup-email" type="email" class="input" placeholder="alex@university.edu" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Current academic level <span class="text-xs text-muted">(Optional)</span></span>
+            <div class="grid-3 mt-1" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap:0.5rem;">
+              <button type="button" class="choice-tile" data-level="High School" aria-pressed="false" style="justify-content:center; text-align:center; font-size:0.84rem;">High School</button>
+              <button type="button" class="choice-tile is-selected" data-level="College / Uni" aria-pressed="true" style="justify-content:center; text-align:center; font-size:0.84rem;">College / Uni</button>
+              <button type="button" class="choice-tile" data-level="Grad / Med / Law" aria-pressed="false" style="justify-content:center; text-align:center; font-size:0.84rem;">Grad / Med</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signup-password" class="field__label">Demo passcode check</label>
+            <div class="input-wrap">
+              <input id="signup-password" type="password" class="input input--with-action" placeholder="At least 8 chars + 1 number or symbol" required>
+              <button type="button" id="signup-pass-toggle" class="input-action" aria-label="Show password">Show</button>
+            </div>
+            <span class="field__hint">Validated locally for form demonstration only. Passwords are never stored or transmitted.</span>
+          </div>
+
+          <label class="checkbox-row mb-2">
+            <input id="signup-terms" type="checkbox">
+            <span class="text-sm text-secondary">I understand this is a front-end local demo storing study data only in my browser.</span>
+          </label>
+
+          <p id="signup-error" class="field__error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn--primary btn--block">Continue to Plan Setup &rarr;</button>
+        </form>
+
+        <div class="divider-label">or explore immediately</div>
+
+        <button type="button" id="signup-demo-btn" class="btn btn--outline btn--block">
+          Continue with Sample Demo Account
+        </button>
+
+        <p class="text-center text-sm text-secondary mt-2 mb-0" style="text-align:center;">
+          Already have a demo profile? <a href="login.html" class="fw-600">Log in</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

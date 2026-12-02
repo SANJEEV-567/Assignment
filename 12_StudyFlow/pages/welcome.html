@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="welcome">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="flow-shell">
+    <header class="flow-topbar">
+      <div class="flow-topbar__inner">
+        <a href="welcome.html" class="brand">
+          <img src="../assets/icons/logo.svg" alt="" class="brand__logo">
+          <span>StudyFlow</span>
+        </a>
+        <nav aria-label="Quick entry links" class="row-wrap">
+          <a href="login.html" class="btn btn--ghost btn--sm">Log in</a>
+          <a href="signup.html" class="btn btn--soft btn--sm">Sign up</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flow-main">
+      <div class="grid-split grid-split--even" style="align-items:center;">
+        <div class="stack">
+          <div>
+            <span class="pill pill--purple mb-1">Smart Study Planner</span>
+            <h1>Turn exam dates into a calm, realistic daily plan.</h1>
+            <p class="text-secondary">
+              StudyFlow helps school and college students organize syllabus chapters, focus on one task at a time with a linked Pomodoro timer, track progress, and adjust schedules without overwhelm.
+            </p>
+          </div>
+
+          <div class="hero-art">
+            <img src="../assets/images/welcome-desk.svg" alt="Illustration of an organized study desk with an open notebook, plant, and warm tea">
+          </div>
+        </div>
+
+        <div class="stack">
+          <article class="card">
+            <div class="row-wrap">
+              <span class="pill pill--teal">1</span>
+              <h2 class="mb-0" style="font-size:1.05rem;">Realistic daily schedule</h2>
+            </div>
+            <p class="text-sm text-secondary mb-0 mt-1">
+              Build a balanced plan from your exam dates, subject difficulty (1&ndash;5), and available study hours.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="row-wrap">
+              <span class="pill pill--purple">2</span>
+              <h2 class="mb-0" style="font-size:1.05rem;">Task-linked Pomodoro</h2>
+            </div>
+            <p class="text-sm text-secondary mb-0 mt-1">
+              Start a focus session tied directly to your next syllabus chapter with structured breaks.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="row-wrap">
+              <span class="pill pill--purple">3</span>
+              <h2 class="mb-0" style="font-size:1.05rem;">Stress-free rescheduling</h2>
+            </div>
+            <p class="text-sm text-secondary mb-0 mt-1">
+              Missed a session? Preview schedule adjustments before applying them to upcoming days.
+            </p>
+          </article>
+
+          <div class="stack mt-1">
+            <a href="setup.html" id="welcome-create-btn" class="btn btn--primary btn--block">
+              Create my study plan &rarr;
+            </a>
+            <a href="planner.html" id="welcome-sample-btn" class="btn btn--soft btn--block">
+              View sample plan (Demo Data)
+            </a>
+          </div>
+
+          <div class="row-between text-xs text-muted">
+            <span>Runs locally in your browser via localStorage. No complex spreadsheets required.</span>
+            <button type="button" id="welcome-reset-btn" class="btn btn--ghost btn--sm">Reset demo data</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

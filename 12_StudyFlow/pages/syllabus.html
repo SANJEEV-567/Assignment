@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam syllabus — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="syllabus" data-shell="app" data-title="Exam Syllabus">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Main navigation"></aside>
+
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+      <header id="mobile-header" class="mobile-header"></header>
+      <nav id="tablet-nav" class="tablet-nav" aria-label="Tablet navigation"></nav>
+
+      <main id="main-content" class="app-main">
+        <div id="sample-banner-slot"></div>
+
+        <div class="page-hero">
+          <div>
+            <span class="text-xs fw-700 text-primary">CURRICULUM TRACKER</span>
+            <h1 class="mb-0">Exam Syllabus</h1>
+          </div>
+          <div class="page-hero__actions">
+            <a href="subjects.html" class="btn btn--outline">+ Add subject</a>
+            <button type="button" class="btn btn--primary" data-open-add-chapter>+ Add chapter</button>
+          </div>
+        </div>
+
+        <div id="syllabus-subject-tabs" class="chip-scroll mb-2" role="tablist" aria-label="Select subject"></div>
+
+        <div class="grid-split">
+          <div class="stack">
+            <div id="syllabus-subject-summary"></div>
+
+            <div class="card card--highlight">
+              <h2 class="mb-1">Schedule &amp; Plan</h2>
+              <p class="text-sm text-secondary mb-2">Open your Study Planner to assign dates or start a focus session for any incomplete chapter.</p>
+              <a href="planner.html" class="btn btn--primary btn--sm">Open study planner &rarr;</a>
+            </div>
+          </div>
+
+          <section class="stack">
+            <div class="row-between">
+              <h2 class="mb-0">Chapters &amp; Units</h2>
+              <button type="button" class="btn btn--soft btn--sm" data-open-add-chapter>+ Add unit</button>
+            </div>
+            <div id="syllabus-chapters-list" class="stack"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile bottom navigation"></nav>
+  </div>
+
+  <!-- Add / Edit Chapter Modal -->
+  <div id="chapter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="chapter-modal-title">
+    <div class="modal">
+      <div class="row-between mb-2">
+        <h2 id="chapter-modal-title" class="mb-0">Add chapter</h2>
+        <button type="button" id="chapter-modal-close" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="chapter-form" novalidate>
+        <input type="hidden" id="ch-id-input">
+        <div class="field">
+          <label for="ch-title-input" class="field__label">Chapter or unit name <span class="text-danger">*</span></label>
+          <input id="ch-title-input" type="text" class="input" placeholder="e.g., Chapter 7: Spectroscopy" required>
+        </div>
+        <div class="field">
+          <label for="ch-notes-input" class="field__label">Topic summary / notes</label>
+          <input id="ch-notes-input" type="text" class="input" placeholder="Key subtopics or pages">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ch-mins-input" class="field__label">Estimated duration (min)</label>
+            <input id="ch-mins-input" type="number" min="10" max="240" class="input" value="50">
+          </div>
+          <div class="field">
+            <label for="ch-status-input" class="field__label">Status</label>
+            <select id="ch-status-input" class="select">
+              <option value="not_started">Not started</option>
+              <option value="planned">Planned</option>
+              <option value="in_progress">In progress</option>
+              <option value="complete">Complete</option>
+            </select>
+          </div>
+        </div>
+        <p id="ch-form-error" class="field__error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn--primary btn--block">Save chapter</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

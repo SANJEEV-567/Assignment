@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus &amp; Group Study Session — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="group-session" data-shell="app" data-title="Focus Session" data-back="group-overview.html">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Main navigation"></aside>
+
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+      <header id="mobile-header" class="mobile-header"></header>
+      <nav id="tablet-nav" class="tablet-nav" aria-label="Tablet navigation"></nav>
+
+      <main id="main-content" class="app-main">
+        <div id="sample-banner-slot"></div>
+
+        <div class="row-between mb-2">
+          <div class="row-wrap">
+            <a href="planner.html" class="btn btn--outline btn--sm">&larr; Back to Planner</a>
+            <span id="session-group-pill" class="pill pill--teal">Personal Focus</span>
+          </div>
+          <span class="pill pill--neutral">Local Timer (Does not sync across devices)</span>
+        </div>
+
+        <div class="grid-split">
+          <div class="stack">
+            <section class="card card--accent-purple">
+              <div class="row-between mb-1">
+                <span class="text-xs fw-700 text-primary">ACTIVE TASK / MODULE</span>
+              </div>
+              <h1 id="session-module-title" class="mb-1" style="font-size:1.35rem;">Focused Study Block</h1>
+              <p id="session-module-sub" class="text-sm text-secondary mb-2">Loading session...</p>
+
+              <div class="field mb-0">
+                <label for="session-task-select" class="field__label text-xs">Switch linked planner task</label>
+                <select id="session-task-select" class="select"></select>
+              </div>
+            </section>
+
+            <section class="card" style="text-align:center;">
+              <div class="mb-1">
+                <span id="timer-mode-pill" class="pill pill--purple">Focus time (Local)</span>
+              </div>
+
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+                  <circle class="timer-ring-bg" cx="120" cy="120" r="104"></circle>
+                  <circle id="timer-ring-progress" class="timer-ring-progress" cx="120" cy="120" r="104"></circle>
+                </svg>
+                <div class="timer-ring-center">
+                  <div id="timer-display" class="timer-display" aria-live="off">50:00</div>
+                  <div id="timer-target-label" class="text-xs text-muted mt-1">Ready to start</div>
+                </div>
+              </div>
+
+              <div class="row-wrap" style="justify-content:center;">
+                <button type="button" id="timer-primary-btn" class="btn btn--primary">Start focus session</button>
+                <button type="button" id="timer-switch-mode-btn" class="btn btn--soft">Take short break</button>
+                <button type="button" id="timer-reset-btn" class="btn btn--outline">Reset</button>
+              </div>
+
+              <div class="row-wrap mt-2" style="justify-content:center;">
+                <button type="button" id="timer-complete-btn" class="btn btn--teal btn--sm">Mark session complete</button>
+                <button type="button" id="timer-end-btn" class="btn btn--danger-outline btn--sm">End session</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card">
+              <div class="row-between mb-2">
+                <h2 class="mb-0">Quick check-in (Local)</h2>
+                <span class="pill pill--neutral">Demo</span>
+              </div>
+              <div class="row-wrap mb-1">
+                <button type="button" class="filter-chip" data-reaction="Ready to focus">Ready to focus</button>
+                <button type="button" class="filter-chip" data-reaction="Taking a break">Need a break</button>
+                <button type="button" class="filter-chip" data-reaction="Finished chapter">Finished chapter</button>
+              </div>
+              <p id="session-reaction-note" class="text-xs text-muted mb-0">Check-in updates stay only in this browser session.</p>
+            </section>
+
+            <section class="card">
+              <div class="row-between mb-2">
+                <h2 class="mb-0">Cohort Members</h2>
+                <span class="pill pill--neutral">Simulated Demo</span>
+              </div>
+              <div id="session-members-list" class="stack"></div>
+            </section>
+
+            <div class="banner banner--teal mb-0">
+              <span><strong>Local-only focus room:</strong> Private notes, personal schedules, and timer activity stay strictly on your device. Group member statuses are simulated demo data.</span>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile bottom navigation"></nav>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

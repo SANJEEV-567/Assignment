@@ -1,0 +1,226 @@
+/* StudyFlow Base Design Tokens & Global Styles */
+:root {
+  /* Brand & Accent Colors */
+  --sf-primary: #3724D3;
+  --sf-primary-hover: #2B1AB3;
+  --sf-primary-soft: #EDEAFF;
+  --sf-primary-soft-hover: #E0DBFF;
+  --sf-primary-border: #D4CEFF;
+
+  /* Status & Subject Colors (WCAG AA compliant text pairings) */
+  --sf-teal: #0F8A68;
+  --sf-teal-bright: #18B287;
+  --sf-teal-soft: #E5F8F1;
+  --sf-teal-border: #B5EBD9;
+
+  --sf-amber: #B45309;
+  --sf-amber-soft: #FEF3C7;
+  --sf-amber-border: #FDE68A;
+
+  --sf-danger: #B91C1C;
+  --sf-danger-soft: #FEE2E2;
+  --sf-danger-border: #FECACA;
+
+  /* Neutral Palette */
+  --sf-bg: #F6F7FB;
+  --sf-surface: #FFFFFF;
+  --sf-surface-subtle: #F1F3FA;
+  --sf-surface-muted: #E9ECF5;
+  --sf-border: #E3E7F2;
+  --sf-border-strong: #CBD2E4;
+
+  --sf-text: #141726;
+  --sf-text-secondary: #475069;
+  --sf-text-muted: #646E87;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(20, 23, 38, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 23, 38, 0.05), 0 1px 2px rgba(20, 23, 38, 0.03);
+  --shadow-md: 0 8px 24px rgba(24, 29, 54, 0.08);
+  --shadow-primary: 0 8px 20px rgba(55, 36, 211, 0.22);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout metrics */
+  --sidebar-width: 264px;
+  --header-height: 64px;
+  --bottom-nav-height: 68px;
+  --touch-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--sf-text);
+  background-color: var(--sf-bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--sf-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+/* Accessibility Helpers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.75rem;
+  z-index: 1000;
+  background: var(--sf-primary);
+  color: #FFFFFF;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid #6D5DF6;
+  outline-offset: 2px;
+}
+
+/* Text & Utility Classes */
+.text-muted {
+  color: var(--sf-text-muted);
+}
+
+.text-secondary {
+  color: var(--sf-text-secondary);
+}
+
+.text-primary {
+  color: var(--sf-primary);
+}
+
+.text-teal {
+  color: var(--sf-teal);
+}
+
+.text-danger {
+  color: var(--sf-danger);
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.78rem;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.fw-700 {
+  font-weight: 700;
+}
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+.hidden {
+  display: none !important;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add your subjects — StudyFlow</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="subjects">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="flow-shell">
+    <header class="flow-topbar">
+      <div class="flow-topbar__inner">
+        <a href="setup.html" class="btn btn--ghost btn--sm">&larr; Back to Setup</a>
+        <a href="welcome.html" class="brand">
+          <img src="../assets/icons/logo.svg" alt="" class="brand__logo" style="width:28px;height:28px;">
+          <span class="text-sm">Add Subjects</span>
+        </a>
+        <a href="planner.html" class="btn btn--soft btn--sm">Planner</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="flow-main">
+      <div class="page-hero">
+        <div>
+          <span class="pill pill--purple mb-1">&bull; Step 2 of 2 &bull; Final Setup</span>
+          <h1>Add your subjects</h1>
+          <p class="text-secondary mb-0">Tell us which subjects you are preparing for so we can build your suggested plan.</p>
+        </div>
+      </div>
+
+      <div class="grid-split">
+        <section class="card">
+          <div class="row-between mb-2">
+            <h2 class="mb-0">Subject Details</h2>
+            <span class="pill pill--teal">Active Draft</span>
+          </div>
+
+          <form id="subject-form" novalidate>
+            <div class="field">
+              <label for="sub-name" class="field__label">Subject name <span class="text-danger">*</span></label>
+              <input id="sub-name" type="text" class="input" placeholder="e.g., Organic Chemistry" required>
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label for="sub-date" class="field__label">Exam date <span class="text-danger">*</span></label>
+                <span id="sub-days-left-pill" class="pill pill--teal">28 days left</span>
+              </div>
+              <input id="sub-date" type="date" class="input" required>
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <span class="field__label">Difficulty (1&ndash;5)</span>
+                <span id="sub-diff-label" class="text-xs fw-700 text-primary">Level 4 selected</span>
+              </div>
+              <div class="difficulty-bar" role="group" aria-label="Difficulty level from 1 to 5">
+                <button type="button" class="difficulty-btn" data-diff="1" aria-pressed="false"><span>1</span><span class="difficulty-btn__sub">Easy</span></button>
+                <button type="button" class="difficulty-btn" data-diff="2" aria-pressed="false"><span>2</span><span class="difficulty-btn__sub">Light</span></button>
+                <button type="button" class="difficulty-btn" data-diff="3" aria-pressed="false"><span>3</span><span class="difficulty-btn__sub">Mod</span></button>
+                <button type="button" class="difficulty-btn is-selected" data-diff="4" aria-pressed="true"><span>4</span><span class="difficulty-btn__sub">Hard</span></button>
+                <button type="button" class="difficulty-btn" data-diff="5" aria-pressed="false"><span>5</span><span class="difficulty-btn__sub">Max</span></button>
+              </div>
+              <p id="sub-diff-tip" class="field__hint mb-0 mt-1"></p>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Chapters or units to cover</span>
+              <div class="stepper">
+                <button type="button" id="sub-ch-minus" class="stepper__btn" aria-label="Decrease chapter count">&minus;</button>
+                <strong id="sub-chapter-count-label">6 chapters</strong>
+                <button type="button" id="sub-ch-plus" class="stepper__btn stepper__btn--primary" aria-label="Increase chapter count">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sub-chapters-text" class="field__label">Chapter names <span class="text-xs text-muted">(Optional, comma-separated)</span></label>
+              <input id="sub-chapters-text" type="text" class="input" placeholder="e.g., Bonding, Alkanes, Alkenes, Stereochemistry">
+              <span class="field__hint">Leave blank to auto-name as Chapter 1, Chapter 2, etc.</span>
+            </div>
+
+            <p id="subject-form-error" class="field__error" role="alert" aria-live="polite"></p>
+
+            <div class="row-wrap">
+              <button type="submit" id="subject-submit-btn" class="btn btn--soft" style="flex:1;">+ Add subject</button>
+              <button type="button" id="subject-cancel-edit" class="btn btn--outline hidden">Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="stack">
+          <div class="row-between">
+            <h2 class="mb-0">Added subjects <span id="subjects-count-badge" class="pill pill--purple">0</span></h2>
+          </div>
+
+          <div id="subjects-list" class="stack"></div>
+
+          <div class="card card--highlight">
+            <div class="fw-700">Total Workload Summary</div>
+            <p id="workload-summary" class="text-sm text-secondary mb-2">Loading...</p>
+            <button type="button" id="build-plan-btn" class="btn btn--primary btn--block">Build my plan &rarr;</button>
+            <p class="text-xs text-muted mt-2 mb-0">You can edit exam dates, chapters, or difficulty anytime in Exam Syllabus.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/planner.js"></script>
+  <script src="../js/timer.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/groups.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
